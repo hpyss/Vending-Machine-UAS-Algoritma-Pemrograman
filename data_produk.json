@@ -1,0 +1,44 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "123"
+  },
+  "produk": [
+    {
+      "id": "A1",
+      "nama": "Air Mineral",
+      "harga": 3000,
+      "stok": 8
+    },
+    {
+      "id": "A2",
+      "nama": "Teh Manis",
+      "harga": 5000,
+      "stok": 8
+    },
+    {
+      "id": "A3",
+      "nama": "Kopi Hitam",
+      "harga": 8000,
+      "stok": 7
+    },
+    {
+      "id": "A4",
+      "nama": "Susu Cokelat",
+      "harga": 10000,
+      "stok": 4
+    },
+    {
+      "id": "B1",
+      "nama": "Jus Jeruk",
+      "harga": 7000,
+      "stok": 5
+    },
+    {
+      "id": "B2",
+      "nama": "Minuman Soda",
+      "harga": 6000,
+      "stok": 6
+    }
+  ]
+}

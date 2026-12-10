@@ -747,11 +747,12 @@ class VendingMachineApp(tk.Tk):
         ttk.Label(custom_frame, text="Jumlah Custom:").pack(side=tk.LEFT, padx=(0, 8))
         self.stock_amount_entry = ttk.Entry(custom_frame, width=12)
         self.stock_amount_entry.pack(side=tk.LEFT, padx=(0, 8))
-        ttk.Button(
+        self.add_custom_btn = ttk.Button(
             custom_frame,
             text="Tambah Stok",
             command=lambda: self._admin_adjust_custom(1),
-        ).pack(side=tk.LEFT, padx=(0, 4))
+        )
+        self.add_custom_btn.pack(side=tk.LEFT, padx=(0, 4))
         self.reduce_custom_btn = ttk.Button(
             custom_frame,
             text="Kurangi Stok",
@@ -978,16 +979,26 @@ class VendingMachineApp(tk.Tk):
             self._update_admin_stock_buttons(item["stok"])
 
     def _update_admin_stock_buttons(self, current_stock: int | None) -> None:
-        """Menonaktifkan tombol pengurangan stok jika hasilnya akan kurang dari 0."""
+        """Menonaktifkan tombol stok jika hasilnya < 0 atau > MAX_STOCK."""
         for delta, btn in self.quick_stock_buttons.items():
-            if delta < 0 and (current_stock is None or current_stock + delta < 0):
+            if current_stock is None:
+                btn.config(state=tk.DISABLED)
+            elif delta < 0 and current_stock + delta < 0:
+                btn.config(state=tk.DISABLED)
+            elif delta > 0 and current_stock + delta > storage.MAX_STOCK:
                 btn.config(state=tk.DISABLED)
             else:
                 btn.config(state=tk.NORMAL)
 
+        add_state = (
+            tk.NORMAL
+            if current_stock is not None and current_stock < storage.MAX_STOCK
+            else tk.DISABLED
+        )
         reduce_state = (
             tk.NORMAL if current_stock is not None and current_stock > 0 else tk.DISABLED
         )
+        self.add_custom_btn.config(state=add_state)
         self.reduce_custom_btn.config(state=reduce_state)
 
     def _open_add_product_dialog(self) -> None:

@@ -16,10 +16,10 @@ Aplikasi **Vending Machine** berbasis GUI menggunakan **Python (Tkinter)** denga
 - **Saldo Vending Machine**:
   - **Deposit Saldo** (input custom atau nominal cepat `+Rp10.000`, `+Rp50.000`, `+Rp100.000`).
   - **Opsi Tarik Saldo** (tarik cepat `Rp10.000`, `Rp20.000`, `Rp50.000`, `Rp100.000`, `Tarik Semua`, atau `Tarik Custom`).
-- **Kelola Produk & Stok** (maksimal **8 barang**):
+- **Kelola Produk & Stok** (maksimal **8 barang**, stok maksimal **10** per barang):
   - **Tambah Barang** dan **Hapus Barang**.
   - **Tambah / Ganti Gambar** dan **Hapus Gambar** produk (disimpan di folder `images/`).
-  - **Tambah / Kurangi Stok** (aksi cepat `-5`, `-1`, `+1`, `+5` atau jumlah custom) dengan validasi stok tidak boleh kurang dari `0`.
+  - **Tambah / Kurangi Stok** (aksi cepat `-5`, `-1`, `+1`, `+5` atau jumlah custom) dengan validasi stok `0` sampai `10`.
   - **Update Nama** dan **Update Harga** barang.
 - **History Transaksi**: melihat seluruh riwayat transaksi pembelian lengkap dengan detail item yang dibeli.
 

@@ -9,6 +9,7 @@ DATA_FILE = os.path.join(BASE_DIR, "data_produk.json")
 HISTORY_FILE = os.path.join(BASE_DIR, "history_transaksi.json")
 IMAGES_DIR = os.path.join(BASE_DIR, "images")
 MAX_PRODUCTS = 8
+MAX_STOCK = 10
 
 DEFAULT_DATA: dict[str, Any] = {
     "admin": {"username": "admin", "password": "123"},
@@ -58,8 +59,14 @@ def load_data() -> dict[str, Any]:
     data.setdefault("admin", {"username": "admin", "password": "123"})
     data.setdefault("saldo", 0)
     data.setdefault("produk", [])
+    changed = False
     for item in data["produk"]:
         item.setdefault("gambar", "")
+        if item.get("stok", 0) > MAX_STOCK:
+            item["stok"] = MAX_STOCK
+            changed = True
+    if changed:
+        save_data(data)
     return data
 
 
@@ -107,6 +114,8 @@ def adjust_stock(product_id: str, delta: int) -> tuple[bool, str]:
             new_stock = item["stok"] + delta
             if new_stock < 0:
                 return False, f"Stok {item['nama']} tidak boleh kurang dari 0."
+            if new_stock > MAX_STOCK:
+                return False, f"Stok {item['nama']} tidak boleh lebih dari {MAX_STOCK}."
             item["stok"] = new_stock
             save_data(data)
             return True, f"Stok {item['nama']} berhasil diperbarui menjadi {new_stock}."
@@ -127,6 +136,8 @@ def add_product(
         return False, "Harga harus lebih dari 0."
     if stok < 0:
         return False, "Stok awal tidak boleh kurang dari 0."
+    if stok > MAX_STOCK:
+        return False, f"Stok awal maksimal {MAX_STOCK}."
 
     data = load_data()
     if len(data["produk"]) >= MAX_PRODUCTS:

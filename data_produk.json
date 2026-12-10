@@ -61,23 +61,5 @@
       "gambar": "images/B4.jpg"
     }
   ],
-  "saldo": 53000,
-  "transaksi": [
-    {
-      "id": "TRX-0001",
-      "waktu": "2026-12-10 13:40:53",
-      "items": [
-        {
-          "id": "A1",
-          "nama": "Air Mineral",
-          "qty": 1,
-          "harga": 3000,
-          "subtotal": 3000
-        }
-      ],
-      "total": 3000,
-      "bayar": 3000,
-      "kembalian": 0
-    }
-  ]
+  "saldo": 53000
 }

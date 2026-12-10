@@ -6,6 +6,7 @@ from typing import Any
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(BASE_DIR, "data_produk.json")
+HISTORY_FILE = os.path.join(BASE_DIR, "history_transaksi.json")
 IMAGES_DIR = os.path.join(BASE_DIR, "images")
 MAX_PRODUCTS = 8
 
@@ -20,7 +21,6 @@ DEFAULT_DATA: dict[str, Any] = {
         {"id": "B1", "nama": "Jus Jeruk", "harga": 7000, "stok": 5, "gambar": ""},
         {"id": "B2", "nama": "Minuman Soda", "harga": 6000, "stok": 7, "gambar": ""},
     ],
-    "transaksi": [],
 }
 
 
@@ -47,7 +47,7 @@ def resolve_image_path(relative_path: str) -> str:
 
 
 def load_data() -> dict[str, Any]:
-    """Membaca data produk, saldo, transaksi, dan akun admin dari file JSON."""
+    """Membaca data produk, saldo, dan akun admin dari file JSON."""
     if not os.path.exists(DATA_FILE):
         save_data(DEFAULT_DATA)
         return json.loads(json.dumps(DEFAULT_DATA))
@@ -58,16 +58,38 @@ def load_data() -> dict[str, Any]:
     data.setdefault("admin", {"username": "admin", "password": "123"})
     data.setdefault("saldo", 0)
     data.setdefault("produk", [])
-    data.setdefault("transaksi", [])
     for item in data["produk"]:
         item.setdefault("gambar", "")
     return data
 
 
 def save_data(data: dict[str, Any]) -> None:
-    """Menyimpan seluruh data ke file JSON."""
+    """Menyimpan data produk, saldo, dan admin ke file JSON."""
     with open(DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=2, ensure_ascii=False)
+
+
+def load_history() -> list[dict[str, Any]]:
+    """Membaca data history transaksi dari file JSON terpisah."""
+    if not os.path.exists(HISTORY_FILE):
+        migrated: list[dict[str, Any]] = []
+        if os.path.exists(DATA_FILE):
+            data = load_data()
+            if "transaksi" in data:
+                migrated = data.pop("transaksi", [])
+                save_data(data)
+        save_history(migrated)
+        return migrated
+
+    with open(HISTORY_FILE, "r", encoding="utf-8") as file:
+        history = json.load(file)
+    return history if isinstance(history, list) else []
+
+
+def save_history(history: list[dict[str, Any]]) -> None:
+    """Menyimpan data history transaksi ke file JSON terpisah."""
+    with open(HISTORY_FILE, "w", encoding="utf-8") as file:
+        json.dump(history, file, indent=2, ensure_ascii=False)
 
 
 def verify_admin(username: str, password: str) -> bool:
@@ -267,16 +289,18 @@ def process_purchase(cart: dict[str, int], paid: int | None = None) -> tuple[boo
         products_by_id[product_id]["stok"] -= qty
 
     data["saldo"] = data.get("saldo", 0) + total
-    data["transaksi"].append(
+    save_data(data)
+
+    history = load_history()
+    history.append(
         {
-            "id": f"TRX-{len(data['transaksi']) + 1:04d}",
+            "id": f"TRX-{len(history) + 1:04d}",
             "waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "items": purchased_items,
             "total": total,
             "bayar": actual_paid,
-            "kembalian": actual_paid - total,
+            "kembalian": kembalian,
         }
     )
-
-    save_data(data)
+    save_history(history)
     return True, "Pembelian berhasil."

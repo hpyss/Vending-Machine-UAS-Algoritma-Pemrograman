@@ -27,7 +27,8 @@ Aplikasi **Vending Machine** berbasis GUI menggunakan **Python (Tkinter)** denga
 
 - `main.py` — Antarmuka GUI Tkinter (Mode Pembeli, Dialog Login Admin, dan Mode Admin).
 - `storage.py` — Modul baca/simpan JSON, autentikasi admin, manajemen produk, stok, gambar, saldo, dan history transaksi.
-- `data_produk.json` — Penyimpanan data produk, saldo, history transaksi, dan kredensial admin.
+- `data_produk.json` — Database JSON untuk data produk, saldo mesin, dan kredensial admin.
+- `history_transaksi.json` — Database JSON terpisah khusus untuk menyimpan riwayat transaksi pembelian.
 - `images/` — Folder penyimpanan gambar produk.
 
 ## Cara Menjalankan

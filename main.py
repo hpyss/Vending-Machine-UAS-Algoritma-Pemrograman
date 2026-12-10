@@ -888,7 +888,7 @@ class VendingMachineApp(tk.Tk):
         for row in self.history_tree.get_children():
             self.history_tree.delete(row)
 
-        transaksi = storage.load_data().get("transaksi", [])
+        transaksi = storage.load_history()
         for trx in reversed(transaksi):
             items_summary = ", ".join(
                 f"{item['nama']} x{item['qty']}" for item in trx.get("items", [])
@@ -913,7 +913,7 @@ class VendingMachineApp(tk.Tk):
         if not selection:
             return
         trx_id = selection[0]
-        transaksi = storage.load_data().get("transaksi", [])
+        transaksi = storage.load_history()
         trx = next((t for t in transaksi if t["id"] == trx_id), None)
         if not trx:
             return

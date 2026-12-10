@@ -5,27 +5,34 @@ Aplikasi **Vending Machine** berbasis GUI menggunakan **Python (Tkinter)** denga
 ## Fitur Utama
 
 ### 1. Mode Pembeli
-- Menampilkan daftar produk beserta harga dan sisa stok.
-- **Keranjang Belanja Multi-Item**: pembeli dapat menambahkan beberapa jenis produk dan mengatur jumlah (`+1`, `-1`, `Hapus`, `Kosongkan`).
-- Validasi stok otomatis agar jumlah pembelian tidak melebihi stok yang tersedia.
-- Pembayaran menggunakan input nominal atau tombol cepat (`+Rp5.000`, `+Rp10.000`, `+Rp20.000`, `Uang Pas`).
-- Menghitung kembalian, menampilkan struk pembelian, dan otomatis mengurangi stok pada file JSON.
+- Menampilkan daftar produk lengkap dengan **gambar thumbnail**, harga, dan sisa stok.
+- **Pencarian Produk**: mencari barang secara langsung berdasarkan nama atau kode produk.
+- **Keranjang Belanja Multi-Item**: menambahkan beberapa jenis produk dan mengatur jumlah (`+1`, `-1`, `Hapus`, `Kosongkan`) dengan validasi stok otomatis.
+- **Info Ketersediaan Kembalian**: menampilkan informasi maksimal kembalian yang dapat dilayani mesin sesuai saldo saat ini.
+- Pembayaran menggunakan input nominal atau tombol cepat (`+Rp5.000`, `+Rp10.000`, `+Rp20.000`, `Uang Pas`), validasi `kembalian <= saldo`, mencetak struk pembelian, mengurangi stok, menambah saldo mesin, dan mencatat transaksi.
 
 ### 2. Mode Admin
-- **Login & Logout Admin** untuk mengakses halaman pengelolaan stok.
-- Menampilkan tabel daftar produk dan stok saat ini.
-- **Tambah & Kurangi Stok** menggunakan tombol aksi cepat (`-5`, `-1`, `+1`, `+5`) atau input jumlah custom.
-- Validasi agar stok tidak dapat dikurangi menjadi kurang dari `0`.
+- **Login & Logout Admin** untuk mengakses panel pengelolaan.
+- **Saldo Vending Machine**:
+  - **Deposit Saldo** (input custom atau nominal cepat `+Rp10.000`, `+Rp50.000`, `+Rp100.000`).
+  - **Opsi Tarik Saldo** (tarik cepat `Rp10.000`, `Rp20.000`, `Rp50.000`, `Rp100.000`, `Tarik Semua`, atau `Tarik Custom`).
+- **Kelola Produk & Stok** (maksimal **8 barang**):
+  - **Tambah Barang** dan **Hapus Barang**.
+  - **Tambah / Ganti Gambar** dan **Hapus Gambar** produk (disimpan di folder `images/`).
+  - **Tambah / Kurangi Stok** (aksi cepat `-5`, `-1`, `+1`, `+5` atau jumlah custom) dengan validasi stok tidak boleh kurang dari `0`.
+  - **Update Nama** dan **Update Harga** barang.
+- **History Transaksi**: melihat seluruh riwayat transaksi pembelian lengkap dengan detail item yang dibeli.
 
 ## Struktur File
 
 - `main.py` — Antarmuka GUI Tkinter (Mode Pembeli, Dialog Login Admin, dan Mode Admin).
-- `storage.py` — Modul baca/simpan JSON, verifikasi login admin, penyesuaian stok, dan proses transaksi pembelian.
-- `data_produk.json` — Penyimpanan data produk, stok, dan kredensial admin.
+- `storage.py` — Modul baca/simpan JSON, autentikasi admin, manajemen produk, stok, gambar, saldo, dan history transaksi.
+- `data_produk.json` — Penyimpanan data produk, saldo, history transaksi, dan kredensial admin.
+- `images/` — Folder penyimpanan gambar produk.
 
 ## Cara Menjalankan
 
-1. Pastikan Python 3 sudah terpasang (Tkinter sudah termasuk dalam instalasi standar Python di Windows).
+1. Pastikan Python 3 dan library **Pillow** (`pip install pillow`) sudah terpasang.
 2. Jalankan aplikasi:
    ```bash
    python main.py
@@ -36,4 +43,4 @@ Aplikasi **Vending Machine** berbasis GUI menggunakan **Python (Tkinter)** denga
 - **Username**: `admin`
 - **Password**: `123`
 
-*(Kredensial admin dan daftar produk awal dapat diubah langsung di `data_produk.json`.)*
+*(Kredensial admin dan daftar produk dapat disesuaikan di `data_produk.json` atau melalui Mode Admin.)*

@@ -1,0 +1,65 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "123"
+  },
+  "produk": [
+    {
+      "id": "A1",
+      "nama": "Air Mineral",
+      "harga": 3000,
+      "stok": 8,
+      "gambar": "images/A1.jpg"
+    },
+    {
+      "id": "A2",
+      "nama": "Teh Manis",
+      "harga": 5000,
+      "stok": 8,
+      "gambar": "images/A2.jpg"
+    },
+    {
+      "id": "A3",
+      "nama": "Kopi Hitam",
+      "harga": 8000,
+      "stok": 8,
+      "gambar": "images/A3.jpg"
+    },
+    {
+      "id": "A4",
+      "nama": "Susu Cokelat",
+      "harga": 10000,
+      "stok": 6,
+      "gambar": "images/A4.jpg"
+    },
+    {
+      "id": "B1",
+      "nama": "Jus Jeruk",
+      "harga": 7000,
+      "stok": 3,
+      "gambar": "images/B1.jpg"
+    },
+    {
+      "id": "B2",
+      "nama": "Minuman Soda",
+      "harga": 6000,
+      "stok": 7,
+      "gambar": "images/B2.jpg"
+    },
+    {
+      "id": "B3",
+      "nama": "Keripik Kentang",
+      "harga": 5000,
+      "stok": 10,
+      "gambar": "images/B3.jpg"
+    },
+    {
+      "id": "B4",
+      "nama": "Protein Bar",
+      "harga": 8000,
+      "stok": 7,
+      "gambar": "images/B4.jpg"
+    }
+  ],
+  "saldo": 67000
+}

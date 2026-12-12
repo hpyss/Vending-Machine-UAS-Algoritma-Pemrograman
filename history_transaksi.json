@@ -1,0 +1,34 @@
+[
+  {
+    "id": "TRX-0001",
+    "waktu": "2026-12-10 13:40:53",
+    "items": [
+      {
+        "id": "A1",
+        "nama": "Air Mineral",
+        "qty": 1,
+        "harga": 3000,
+        "subtotal": 3000
+      }
+    ],
+    "total": 3000,
+    "bayar": 3000,
+    "kembalian": 0
+  },
+  {
+    "id": "TRX-0002",
+    "waktu": "2026-12-12 22:04:02",
+    "items": [
+      {
+        "id": "B1",
+        "nama": "Jus Jeruk",
+        "qty": 2,
+        "harga": 7000,
+        "subtotal": 14000
+      }
+    ],
+    "total": 14000,
+    "bayar": 15000,
+    "kembalian": 1000
+  }
+]

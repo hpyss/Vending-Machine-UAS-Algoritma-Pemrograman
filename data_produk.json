@@ -36,7 +36,7 @@
       "id": "B1",
       "nama": "Jus Jeruk",
       "harga": 7000,
-      "stok": 5,
+      "stok": 3,
       "gambar": "images/B1.jpg"
     },
     {
@@ -61,5 +61,5 @@
       "gambar": "images/B4.jpg"
     }
   ],
-  "saldo": 53000
+  "saldo": 67000
 }
